@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111827">
+    <meta name="description" content="Private peer-to-peer voice, text, and file sharing using a room code.">
+    <title>VC Pages — Peer-to-peer voice chat</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="VC Pages home"><span class="brand-mark">VC</span> VC Pages</a>
+        <span class="private-label"><span aria-hidden="true">●</span> Peer-to-peer</span>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow">Talk, type, and share</p>
+        <h1>Your room.<br><span>Your people.</span></h1>
+        <p class="subtitle">Start a room and share its code. No account required.</p>
+      </section>
+
+      <section class="connect-panel" aria-labelledby="connect-heading">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Get connected</p>
+            <h2 id="connect-heading">Create or join a room</h2>
+          </div>
+          <div class="panel-controls">
+            <span id="connection-status" class="status-pill" role="status">Not connected</span>
+            <button id="leave-room" class="button button-quiet" type="button" hidden>Leave room</button>
+          </div>
+        </div>
+        <div class="room-actions">
+          <button id="create-room" class="button button-primary" type="button">Create a room</button>
+          <span class="or-label">or join with a code</span>
+          <form id="join-form" class="join-form">
+            <label class="sr-only" for="room-code">Room code</label>
+            <input id="room-code" name="room-code" autocomplete="off" placeholder="Enter room code" required>
+            <button class="button button-secondary" type="submit">Join room</button>
+          </form>
+        </div>
+        <div id="room-share" class="room-share" hidden>
+          <div>
+            <span class="field-label">Your room code</span>
+            <code id="room-code-display"></code>
+          </div>
+          <button id="copy-code" class="button button-secondary" type="button">Copy code</button>
+        </div>
+        <p id="connect-message" class="connect-message" aria-live="polite">Allow microphone access when prompted to talk by voice. Text and files work without a microphone.</p>
+      </section>
+
+      <section id="chat-panel" class="chat-panel" aria-label="Room chat" hidden>
+        <div class="chat-header">
+          <div>
+            <p class="eyebrow">Room conversation</p>
+            <h2>Chat</h2>
+          </div>
+          <div class="chat-tools">
+            <label class="mute-control"><input id="mute-toggle" type="checkbox"> Mute mic</label>
+          </div>
+        </div>
+        <div id="messages" class="messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+        <form id="message-form" class="message-form">
+          <label class="sr-only" for="message-input">Write a message</label>
+          <input id="message-input" name="message" maxlength="4000" placeholder="Write a message…" autocomplete="off" required>
+          <button class="button button-primary" type="submit">Send</button>
+        </form>
+        <div class="file-row">
+          <label class="button button-secondary file-button" for="file-input">Share files</label>
+          <input id="file-input" type="file" multiple hidden>
+          <p>Any file type · sent directly to your peer</p>
+        </div>
+        <div id="transfer-list" class="transfer-list" aria-live="polite"></div>
+        <audio id="remote-audio" autoplay playsinline></audio>
+      </section>
+
+      <footer>
+        <p>Connection setup uses PeerJS signaling. Voice, messages, and files travel peer-to-peer. Keep your room code private.</p>
+      </footer>
+    </main>
+  </body>
+</html>
